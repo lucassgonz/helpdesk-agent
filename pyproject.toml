@@ -1,0 +1,29 @@
+[project]
+name = "helpdesk-agent"
+version = "1.0.0"
+description = "A tool-using support agent with an MCP server, guardrails, tracing and an eval harness."
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=2.14",
+  "mcp>=2.3",
+  "fastapi>=0.165",
+  "uvicorn>=0.54",
+  "pydantic[email]>=2.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "httpx>=0.29"]
+
+[project.scripts]
+helpdesk-mcp = "helpdesk_agent.mcp_server:main"
+helpdesk-eval = "helpdesk_agent.evals:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
